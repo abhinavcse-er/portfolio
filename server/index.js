@@ -102,7 +102,7 @@ async function refreshGithubData() {
         repo: event.repo?.name || GITHUB_USER,
         createdAt: event.created_at,
         summary: labels[event.type] || String(event.type || 'Public activity').replace(/Event$/, ''),
-        commitMessages: commits.slice(0, 3).map(commit => String(commit.message || '').split('\\n')[0].slice(0, 140))
+        commitMessages: commits.slice(0, 3).map(commit => String(commit.message || '').slice(0, 140))
       };
     });
 
