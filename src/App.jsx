@@ -12,6 +12,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/abhinav-kumar-mishra-29919a363/';
 const EMAIL = 'erabhinavkumarmishra@gmail.com';
 
 const FALLBACK_PROJECTS = [
+  { name: 'BharatLM', description: 'An experimental language-model project focused on an India-oriented AI ecosystem, dataset workflows and model evaluation.', language: 'Python', html_url: 'https://github.com/' + USER + '/BharatLM', stargazers_count: 0 },
   { name: 'antigravity-projects', description: 'MEHFIL: a full-stack real-time Indian music lounge with synchronized radio, live community, song requests and persistent data.', language: 'JavaScript', html_url: 'https://github.com/' + USER + '/antigravity-projects', stargazers_count: 0 },
   { name: 'neurox-ai', description: 'Full-stack AI workspace for everyday questions, coding, study and defensive cybersecurity learning.', language: 'CSS', html_url: 'https://github.com/' + USER + '/neurox-ai', stargazers_count: 0 },
   { name: 'Url-based-phishing-detection-system', description: 'PhishGuard: explainable URL risk heuristics with an experimental ML model held behind an external-validation gate.', language: 'Python', html_url: 'https://github.com/' + USER + '/Url-based-phishing-detection-system', stargazers_count: 0 },
@@ -22,6 +23,13 @@ const FALLBACK_PROJECTS = [
 ];
 
 const PROJECT_DETAILS = {
+  'bharatlm': {
+    title: 'BharatLM · Indian AI research project', category: 'AI · Language models',
+    description: 'An experimental language-model project exploring model training, tokenizer workflows, bilingual data and evaluation.',
+    details: 'BharatLM is an ongoing research and engineering effort. Its public repository documents the current implementation and experiments; it should be treated as an experimental project rather than a production-grade general assistant.',
+    stack: ['Python', 'Transformers', 'Tokenization', 'Dataset engineering', 'Model evaluation'],
+    live: 'https://abhinavcse-er.github.io/BharatLM/', liveLabel: 'Open BharatLM dashboard', note: 'Experimental model · active development'
+  },
   'antigravity-projects': {
     title: 'MEHFIL · Real-time music lounge',
     category: 'Full-stack · Real-time',
@@ -589,6 +597,20 @@ function App() {
         <div><strong>{github?.stats?.followers ?? 0}</strong><span>Followers</span></div>
         <div><strong>{github?.stats?.languages ?? new Set(FALLBACK_PROJECTS.map(project => project.language).filter(Boolean)).size}</strong><span>Languages</span></div>
       </section>
+      <section className="landing-featured-section">
+        <div className="section-title-row"><div><span className="eyebrow">SELECTED WORK</span><h3>Ideas, made tangible.</h3></div><button className="featured-view-all" onClick={() => openApp('projects')}>View all projects <ArrowUpRight size={15}/></button></div>
+        <div className="landing-featured-grid">
+          {featuredProjects.slice(0, 3).map((project, index) => {
+            const info = getProjectPresentation(project);
+            return <article className="landing-featured-card" key={project.id || project.name}>
+              <div className="featured-card-top"><span>0{index + 1}</span><span>{info.category}</span></div>
+              <h4>{info.title}</h4><p>{info.description}</p>
+              <div className="featured-card-stack">{(info.stack || []).slice(0, 3).map(tech => <span key={tech}>{tech}</span>)}</div>
+              <a href={project.html_url} target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={14}/></a>
+            </article>;
+          })}
+        </div>
+      </section>
       <section className="landing-section">
         <div className="section-title-row"><div><span className="eyebrow">EXPLORE THE PORTFOLIO</span><h3>Choose where to start</h3></div><span className="muted-note">Every section has its own page</span></div>
         <div className="landing-nav-grid">
@@ -614,8 +636,8 @@ function App() {
     <div className="app-content">
       <div className="app-hero"><div><span className="eyebrow">PROFILE / 001</span><h2>The human behind <em>the keyboard.</em></h2><p>Curious by default. Builder by choice. Learning one system at a time.</p></div><div className="profile-avatar profile-photo"><img src="/profile-portrait.webp" alt="Portrait of Abhinav Kumar Mishra" /><span className="profile-photo-ring" aria-hidden="true"></span></div></div>
       <div className="profile-grid">
-        <div className="profile-story panel-card"><span className="card-kicker">ABOUT ME</span><h3>Hey, I'm Abhinav Kumar Mishra.</h3><p>I studied Computer Science and Engineering at diploma level and am based in Bihar, India. My strongest interest is software engineering: building products, writing useful code and understanding how systems fit together.</p><p>From AI interfaces and student tools to practical platforms, I learn best by taking an idea and making it work. Alongside development, I'm strengthening my foundations in data structures, algorithms, computer networks and security.</p><div className="story-tags"><span>Problem solver</span><span>Builder</span><span>Always learning</span></div></div>
-        <div className="profile-facts panel-card"><span className="card-kicker">SYSTEM INFO</span><div className="fact-row"><span>Role</span><b>Student developer</b></div><div className="fact-row"><span>Education</span><b>Diploma · CSE</b></div><div className="fact-row"><span>Location</span><b>Bihar, India</b></div><div className="fact-row"><span>Primary focus</span><b>Software engineering</b></div><div className="fact-row"><span>Exploring</span><b>DSA · Networks · Security</b></div></div>
+        <div className="profile-story panel-card"><span className="card-kicker">ABOUT ME</span><h3>Hey, I'm Abhinav Kumar Mishra.</h3><p>I completed a Diploma in Computer Science and Engineering and am currently pursuing B.Tech in CSE (2nd year). Based in Bihar, India, my strongest interest is software engineering: building products, writing useful code and understanding how systems fit together.</p><p>From AI interfaces and student tools to practical platforms, I learn best by taking an idea and making it work. Alongside development, I'm strengthening my foundations in data structures, algorithms, computer networks and security.</p><div className="story-tags"><span>Problem solver</span><span>Builder</span><span>Always learning</span></div></div>
+        <div className="profile-facts panel-card"><span className="card-kicker">SYSTEM INFO</span><div className="fact-row"><span>Role</span><b>Student developer</b></div><div className="fact-row"><span>Education</span><b>B.Tech · CSE (2nd year)</b></div><div className="fact-row"><span>Location</span><b>Bihar, India</b></div><div className="fact-row"><span>Primary focus</span><b>Software engineering</b></div><div className="fact-row"><span>Exploring</span><b>DSA · Networks · Security</b></div></div>
       </div>
       <div className="panel-card skill-card"><div className="card-heading"><div><span className="card-kicker">TOOLBOX</span><h3>Tools I'm learning and using</h3></div><span className="live-tag"><i/> EVOLVING</span></div><div className="skill-cloud">{TECH.map(t => <span key={t}>{t}</span>)}</div><p className="soft-note">Skills are a journey, not a scorecard. This list reflects the technologies and foundations I am actively exploring.</p></div>
       <div className="milestone-row"><div><span className="milestone-number">01</span><b>Learn by building</b><small>Turning concepts into working applications.</small></div><div><span className="milestone-number">02</span><b>Understand the system</b><small>Look beyond the UI into logic and protocols.</small></div><div><span className="milestone-number">03</span><b>Keep improving</b><small>Ship, review, learn, and repeat.</small></div></div>
