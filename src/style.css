@@ -1975,3 +1975,62 @@ html{scroll-behavior:smooth;background:#f5f5f7}body{margin:0;color:#1d1d1f;backg
 @media(max-width:760px){.os-desktop{width:calc(100% - 28px);padding-top:18px}.os-menubar.site-header{height:64px;padding:0 18px}.site-nav{background:rgba(250,250,252,.96);border:1px solid rgba(29,29,31,.08);border-radius:16px;box-shadow:0 14px 40px rgba(29,29,31,.1)}.site-nav button{color:#4b4b50}.site-nav button.nav-active{color:#0071e3}.window-shell{border-radius:18px}.window-content{min-height:570px}.landing-page{padding:26px 20px 38px}.landing-hero{display:grid;grid-template-columns:1fr;gap:26px;padding:20px 0 36px}.landing-hero h2{font-size:clamp(42px,10vw,62px)}.landing-visual{min-height:280px}.landing-featured-section{padding-top:46px}.landing-bottom{align-items:flex-start;flex-direction:column}.app-content{padding:25px 19px 32px}}
 @media(max-width:520px){.os-desktop{width:calc(100% - 18px)}.os-menubar.site-header{padding:0 14px}.os-brand b{font-size:10px}.window-chrome{height:42px}.window-statusbar{font-size:7px}.landing-page{padding:22px 14px 30px}.landing-hero h2{font-size:clamp(39px,11vw,50px)}.landing-description{font-size:14px}.landing-visual{min-height:245px;border-radius:20px}.landing-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.landing-metrics div{padding:17px}.landing-metrics div:nth-child(2){border-right:0}.landing-metrics div:nth-child(-n+2){border-bottom:1px solid rgba(29,29,31,.07)}.landing-featured-grid,.landing-nav-grid{grid-template-columns:1fr}.landing-featured-card{min-height:190px}.landing-nav-card{min-height:88px}.landing-section{padding-top:46px}.app-hero{align-items:flex-start}.app-hero h2{font-size:34px}.projects-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-grid{grid-template-columns:1fr}.os-taskbar{flex-wrap:wrap;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Recruiter experience: demo gallery, public activity and printable resume */
+.demo-gallery-section,.github-activity-section{margin:34px 0;padding:24px;border:1px solid rgba(29,29,31,.08);border-radius:20px;background:#fff}
+.demo-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.demo-gallery-card{overflow:hidden;border:1px solid rgba(29,29,31,.08);border-radius:16px;background:#fbfbfd}
+.demo-preview{height:190px;background:linear-gradient(135deg,#eaf2ff,#f7f8fb);overflow:hidden}
+.demo-preview iframe{width:100%;height:100%;border:0;background:#fff}
+.demo-preview-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#1d1d1f}
+.demo-preview-placeholder>span{font-size:28px;font-weight:800;letter-spacing:-.06em}
+.demo-preview-placeholder small{font:600 9px Inter,sans-serif;letter-spacing:.13em;color:#86868b}
+.demo-preview-placeholder button{display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid rgba(0,113,227,.18);border-radius:999px;color:#0071e3;background:#fff;font:600 11px Inter,sans-serif;cursor:pointer}
+.demo-gallery-copy{padding:15px 17px}
+.demo-gallery-copy>b{font-size:14px;color:#1d1d1f}
+.demo-gallery-copy p{margin:5px 0 12px;color:#86868b;font-size:11px}
+.demo-gallery-copy>div{display:flex;gap:16px;flex-wrap:wrap}
+.demo-gallery-copy a{display:inline-flex;align-items:center;gap:5px;color:#0071e3;font-size:11px;font-weight:650;text-decoration:none}
+.activity-list{display:grid;gap:0;margin-top:12px}
+.activity-item{display:flex;gap:13px;padding:14px 4px;border-bottom:1px solid rgba(29,29,31,.07)}
+.activity-dot{width:8px;height:8px;flex:0 0 8px;margin-top:5px;border-radius:50%;background:#24a36b;box-shadow:0 0 0 4px #24a36b18}
+.activity-item>div{display:grid;gap:4px;min-width:0}
+.activity-item b{font-size:12px;color:#1d1d1f}
+.activity-item span,.activity-item small{font-size:10px;color:#86868b;overflow-wrap:anywhere}
+.activity-item a{color:#0071e3;text-decoration:none}
+.activity-empty{padding:15px;color:#86868b;font-size:12px}
+.activity-verification{display:flex;align-items:center;gap:8px;margin-top:14px;color:#86868b;font-size:10px}
+.resume-toolbar{align-items:center}
+.resume-document{max-width:850px;margin:0 auto;padding:clamp(24px,4vw,48px);border:1px solid rgba(29,29,31,.1);border-radius:18px;background:#fff;box-shadow:0 12px 35px rgba(29,29,31,.05);color:#1d1d1f}
+.resume-header{display:flex;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:2px solid #1d1d1f}
+.resume-header h1{margin:0;font-size:clamp(27px,4vw,38px);letter-spacing:-.055em}
+.resume-role{margin:6px 0 0;color:#596579;font-size:13px}
+.resume-contact{display:grid;gap:5px;text-align:right;font-size:11px}
+.resume-contact a{color:#0071e3;text-decoration:none}
+.resume-document section{padding-top:20px}
+.resume-document section h2{margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;color:#0071e3;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.resume-document section p{margin:0;color:#374151;font-size:12px;line-height:1.65}
+.resume-entry{padding:5px 0 9px}
+.resume-entry div{display:flex;justify-content:space-between;gap:12px}
+.resume-entry b,.resume-project b{font-size:12px}
+.resume-entry span,.resume-project small{color:#6b7280;font-size:11px}
+.resume-skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.resume-skill-groups p{font-size:11px!important}
+.resume-project{padding:8px 0;border-bottom:1px solid #edf0f3}
+.resume-project>div{display:flex;justify-content:space-between;gap:10px}
+.resume-project a{color:#0071e3;font-size:10px;text-decoration:none;white-space:nowrap}
+.resume-project p{margin:4px 0!important;font-size:11px!important}
+.resume-footer{margin-top:20px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:9px;line-height:1.5}
+.resume-hint{max-width:850px;margin:13px auto;color:#86868b;font-size:11px}
+@media(max-width:700px){.demo-gallery-grid{grid-template-columns:1fr}.resume-header{flex-direction:column}.resume-contact{text-align:left}.resume-entry div,.resume-project>div{flex-direction:column;gap:3px}.resume-skill-groups{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:13mm}
+  body{background:#fff!important}
+  body *{visibility:hidden!important}
+  .resume-document,.resume-document *{visibility:visible!important}
+  .resume-document{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+  .resume-document section{break-inside:avoid}
+  .resume-project{break-inside:avoid}
+  .resume-toolbar,.resume-hint,.os-menubar,.window-chrome,.window-statusbar,.os-taskbar{display:none!important}
+}
