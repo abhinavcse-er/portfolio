@@ -1,4 +1,6 @@
-# Abhinav OS — Interactive Developer Portfolio
+# Abhinav Kumar Mishra — Developer Portfolio
+
+A polished, Apple-inspired personal portfolio with a calm light interface, subtle depth, interactive engineering labs and live GitHub-backed project discovery.
 
 A personal portfolio designed as a small desktop-style operating system. Visitors can launch apps, explore projects, play with DSA concepts and simulate network protocols.
 
@@ -79,3 +81,10 @@ The Projects app shows a dedicated **Open a live app** section for these publish
 DigiEdu Hub currently has no configured public Pages deployment. The phishing-backend repository is an API component and does not have a published app URL in its repository metadata. Those cards therefore show source/status rather than a fabricated live-app button. The Sugarcane Digital Khata repository is currently empty and is excluded from the catalogue.
 
 The live preview links above are derived from repository canonical metadata or successful GitHub Pages deployment workflows. A deployment can still be paused or unavailable at the hosting provider; the links are launch targets, not uptime guarantees.
+
+
+## Visual refresh
+
+The interface uses a restrained Apple-inspired visual system: warm off-white surfaces, crisp typography, translucent navigation, quiet shadows, generous spacing and subtle motion. Existing portfolio routes and interactive labs are retained.
+
+The home page highlights selected work, including BharatLM. BharatLM is described as an experimental language-model project, not a production-ready general assistant.
