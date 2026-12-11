@@ -2029,6 +2029,7 @@ html{scroll-behavior:smooth;background:#f5f5f7}body{margin:0;color:#1d1d1f;backg
   body{background:#fff!important}
   body *{visibility:hidden!important}
   .resume-document,.resume-document *{visibility:visible!important}
+  .os-shell,.os-desktop,.workspace,.window-shell,.window-content{overflow:visible!important;height:auto!important;min-height:0!important;max-height:none!important;border:0!important;box-shadow:none!important}
   .resume-document{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
   .resume-document section{break-inside:avoid}
   .resume-project{break-inside:avoid}
