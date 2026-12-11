@@ -559,6 +559,23 @@ function App() {
           <div className="landing-meta"><span><i className="online-dot"/> OPEN TO INTERNSHIPS & COLLABORATION</span><span>BIHAR, INDIA</span></div>
         </div>
         <aside className="landing-visual" aria-label="Developer focus">
+          <div className="hero-3d-scene" aria-hidden="true">
+            <div className="hero-orbit hero-orbit-one"></div>
+            <div className="hero-orbit hero-orbit-two"></div>
+            <div className="hero-cube-wrap">
+              <div className="hero-cube">
+                <span className="cube-face cube-front">A<span>.</span></span>
+                <span className="cube-face cube-back">01</span>
+                <span className="cube-face cube-right">&lt;/&gt;</span>
+                <span className="cube-face cube-left">AI</span>
+                <span className="cube-face cube-top">DEV</span>
+                <span className="cube-face cube-bottom">BUILD</span>
+              </div>
+            </div>
+            <div className="hero-float-card hero-code-card"><i></i><i></i><i></i><code>const idea = build();</code><small>SHIP SUCCESSFUL</small></div>
+            <div className="hero-float-card hero-stack-card"><b>STACK / 2026</b><span>REACT · NODE · AI</span><span>JAVA · PYTHON · SQL</span></div>
+            <div className="hero-glow"></div>
+          </div>
           <div className="hero-monogram">A<span>.</span></div>
           <span className="hero-visual-kicker">CURRENTLY BUILDING</span>
           <strong>Ideas into<br/>working software.</strong>
