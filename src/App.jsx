@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Activity, ArrowRight, ArrowUpRight, Binary, BookOpen, Check, ChevronRight,
-  CircleHelp, Clock3, Code2, Command, Cpu, ExternalLink, Github, Globe2,
+  CircleHelp, Clock3, Code2, Command, Cpu, ExternalLink, FileText, Github, Globe2,
   HardDrive, Layers3, Linkedin, Mail, Menu, Network, Play, Radio, RotateCcw,
   Search, ShieldCheck, Signal, Sparkles, SquareTerminal, Star, Terminal,
   UserRound, Wifi, X, Zap
@@ -113,6 +113,7 @@ function getProjectPresentation(project) {
 const APPS = [
   { id: 'profile', label: 'About Me', sub: 'Background and interests', icon: UserRound, color: 'violet' },
   { id: 'projects', label: 'Projects', sub: 'Things I have built', icon: Layers3, color: 'blue' },
+  { id: 'resume', label: 'Resume', sub: 'Recruiter-ready profile', icon: FileText, color: 'blue' },
   { id: 'playground', label: 'Technical Playground', sub: 'Interactive DSA and systems labs', icon: Cpu, color: 'cyan' },
   { id: 'skills', label: 'Skills & Technologies', sub: 'Tools and foundations', icon: Code2, color: 'green' },
   { id: 'achievements', label: 'Achievements', sub: 'Build milestones and progress', icon: Star, color: 'amber' },
@@ -350,7 +351,7 @@ const NETWORK_FLOWS = {
 
 function getRouteFromHash() {
   const route = window.location.hash.replace(/^#\/?/, '').split('/')[0];
-  return ['home', 'profile', 'projects', 'dsa', 'network', 'terminal', 'quest', 'contact', 'playground', 'skills', 'achievements'].includes(route) ? route : 'home';
+  return ['home', 'profile', 'projects', 'resume', 'dsa', 'network', 'terminal', 'quest', 'contact', 'playground', 'skills', 'achievements'].includes(route) ? route : 'home';
 }
 
 function App() {
@@ -359,6 +360,7 @@ function App() {
   const [projectQuery, setProjectQuery] = useState('');
   const [projectFilter, setProjectFilter] = useState('All');
   const [projectSort, setProjectSort] = useState('recent');
+  const [activeDemo, setActiveDemo] = useState('');
   const [activeApp, setActiveApp] = useState(getRouteFromHash);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [clock, setClock] = useState(new Date());
@@ -466,7 +468,7 @@ function App() {
   const currentQuiz = QUIZ[quizIndex];
 
   const openApp = id => {
-    const next = ['home', 'profile', 'projects', 'dsa', 'network', 'terminal', 'quest', 'contact', 'playground', 'skills', 'achievements'].includes(id) ? id : 'home';
+    const next = ['home', 'profile', 'projects', 'resume', 'dsa', 'network', 'terminal', 'quest', 'contact', 'playground', 'skills', 'achievements'].includes(id) ? id : 'home';
     if (getRouteFromHash() !== next) window.history.pushState(null, '', '#/' + next);
     setActiveApp(next);
     setMobileMenu(false);
@@ -616,6 +618,7 @@ function App() {
         <div className="landing-nav-grid">
           {[
             ['projects','01','Projects','Real repositories, product builds and live demos',Layers3,'blue'],
+            ['resume','07','Professional Resume','Education, skills and selected engineering work',FileText,'blue'],
             ['playground','02','Technical Playground','Explore algorithms, data structures and network concepts',Cpu,'cyan'],
             ['skills','03','Skills & Technologies','Languages, frameworks and foundations I use and learn',Code2,'green'],
             ['profile','04','About Me','My background, interests and approach to building software',UserRound,'violet'],
@@ -645,6 +648,33 @@ function App() {
     </div>
   );
 
+  const renderResume = () => (
+    <div className="app-content resume-app">
+      <div className="app-hero resume-toolbar">
+        <div><span className="eyebrow">CAREER / 011 · RECRUITER VIEW</span><h2>Professional <em>resume.</em></h2><p>A concise, ATS-friendly overview of education, technical focus and selected engineering projects.</p></div>
+        <button className="primary-action" onClick={() => window.print()}><FileText size={15}/> Print / Save as PDF</button>
+      </div>
+      <article className="resume-document">
+        <header className="resume-header"><div><h1>Abhinav Kumar Mishra</h1><p className="resume-role">Computer Science & Engineering Student · Software Development</p></div>
+          <div className="resume-contact"><a href={'mailto:' + EMAIL}>{EMAIL}</a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a><a href={'https://github.com/' + USER} target="_blank" rel="noreferrer">GitHub</a><span>Bihar, India</span></div>
+        </header>
+        <section><h2>Professional Summary</h2><p>Computer Science and Engineering student with a completed Diploma in CSE and current B.Tech studies. Builds practical web applications and experiments across full-stack development, AI interfaces and defensive cybersecurity. Interested in software engineering opportunities that combine problem-solving, clean implementation and continuous learning.</p></section>
+        <section><h2>Education</h2><div className="resume-entry"><div><b>Bachelor of Technology — Computer Science & Engineering</b><span>Currently pursuing · 2nd year</span></div></div><div className="resume-entry"><div><b>Diploma — Computer Science & Engineering</b><span>Completed</span></div></div></section>
+        <section><h2>Technical Skills</h2><div className="resume-skill-groups"><p><b>Programming:</b> C, C++, Java, JavaScript, Python</p><p><b>Web & Backend:</b> React, Node.js, Express, HTML, CSS, REST APIs</p><p><b>Data & Tools:</b> SQL, Git, GitHub, Linux</p><p><b>Computer Science:</b> Data Structures & Algorithms, Operating Systems, Computer Networks, Cybersecurity fundamentals</p></div></section>
+        <section><h2>Selected Projects</h2>
+          <div className="resume-project"><div><b>RideYou — Ride-booking product prototype</b><a href="https://abhinavcse-er.github.io/RideYou/" target="_blank" rel="noreferrer">Live demo</a></div><p>Built a mobile-first booking prototype with customer booking flows, fare review and admin-oriented trip workflows. Demo booking data is browser-local; production multi-user booking is not claimed.</p><small>JavaScript · React · Vite</small></div>
+          <div className="resume-project"><div><b>MEHFIL — Real-time music lounge</b><a href="https://apnimehfill.netlify.app/" target="_blank" rel="noreferrer">Live demo</a></div><p>Created a shared music experience with synchronized radio, listener presence, song requests and community interactions.</p><small>Node.js · Express · Socket.IO · SQLite</small></div>
+          <div className="resume-project"><div><b>NeuroX AI — AI workspace</b><a href="https://neuroaii.netlify.app/" target="_blank" rel="noreferrer">Live demo</a></div><p>Developed a multi-mode AI workspace with a web frontend and backend provider routing for study, coding and general assistance.</p><small>JavaScript · Node.js · Express · Firebase</small></div>
+          <div className="resume-project"><div><b>PhishGuard — Explainable URL risk analysis</b><a href="https://detectphishing.netlify.app/" target="_blank" rel="noreferrer">Live demo</a></div><p>Built a URL-analysis application using transparent structural heuristics; experimental ML inference remains gated pending external validation.</p><small>Python · FastAPI · URL analysis</small></div>
+          <div className="resume-project"><div><b>BharatLM — Language-model research project</b><a href="https://github.com/abhinavcse-er/BharatLM" target="_blank" rel="noreferrer">Source code</a></div><p>Ongoing exploration of language-model training workflows, dataset preparation and evaluation.</p><small>Python · Dataset engineering · Model evaluation</small></div>
+        </section>
+        <section><h2>Additional Engineering Work</h2><p>Built interactive learning tools for sorting, searching, data structures, graph traversal, TCP handshakes, DNS resolution, OSI layers and IPv4 subnet calculations.</p></section>
+        <footer className="resume-footer">Project links and profile activity are publicly verifiable through the linked repositories. No unverified grades, certificates, employment history or performance metrics are claimed.</footer>
+      </article>
+      <p className="resume-hint">Choose “Print / Save as PDF”, then select “Save as PDF” in your browser’s print dialog. Add college names, dates and verified grades later to complete the education record.</p>
+    </div>
+  );
+
   const renderProjects = () => (
     <div className="app-content projects-app">
       <div className="app-hero">
@@ -671,6 +701,25 @@ function App() {
             </article>;
           })}
         </div>
+      </section>
+      <section className="demo-gallery-section">
+        <div className="live-apps-heading"><div><span className="eyebrow">HANDS-ON PROJECT GALLERY</span><h3>Try the actual products</h3><p>Load a real website preview or open the project directly. Some sites may block embedding.</p></div></div>
+        <div className="demo-gallery-grid">
+          {liveProjects.map(project => { const info = getProjectPresentation(project); return <article className="demo-gallery-card" key={'demo-' + project.name}>
+            <div className="demo-preview">
+              {activeDemo === project.name ? <iframe src={info.live} title={info.title + ' live preview'} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerPolicy="strict-origin-when-cross-origin" /> : <div className="demo-preview-placeholder"><span>{info.title.split(' ')[0]}</span><small>LIVE WEB EXPERIENCE</small><button onClick={() => setActiveDemo(project.name)}><Play size={13}/> Load preview</button></div>}
+            </div>
+            <div className="demo-gallery-copy"><b>{info.title}</b><p>{info.note}</p><div><a href={info.live} target="_blank" rel="noreferrer">Open full demo <ExternalLink size={13}/></a><a href={project.html_url} target="_blank" rel="noreferrer">Source <Github size={13}/></a></div></div>
+          </article>; })}
+        </div>
+      </section>
+      <section className="github-activity-section">
+        <div className="live-apps-heading"><div><span className="eyebrow">SOURCE-VERIFIED SIGNAL</span><h3>Recent public GitHub activity</h3><p>Fetched from GitHub’s public events API for @{USER}; no manually entered contribution totals.</p></div><a className="mini-icon-link" href={'https://github.com/' + USER + '?tab=activity'} target="_blank" rel="noreferrer"><Github size={15}/> View activity</a></div>
+        <div className="activity-list">
+          {(github?.recentActivity || []).slice(0, 8).map(event => <article className="activity-item" key={event.id}><span className="activity-dot"/><div><b>{event.summary}</b><span><a href={'https://github.com/' + event.repo} target="_blank" rel="noreferrer">{event.repo}</a> · {new Date(event.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>{event.commitMessages?.length > 0 && <small>{event.commitMessages.slice(0, 2).join(' · ')}</small>}</div></article>)}
+          {!github?.recentActivity?.length && <p className="activity-empty">{githubError ? 'GitHub activity could not be fetched right now.' : 'Loading recent public GitHub activity…'}</p>}
+        </div>
+        <div className="activity-verification"><span className={github?.recentActivity?.length ? 'data-indicator' : 'data-indicator stale'}/>{github?.activityUpdatedAt ? 'Public events fetched ' + new Date(github.activityUpdatedAt).toLocaleString('en-IN') : 'Activity source: GitHub public events API'}</div>
       </section>
       <div className="project-controls">
         <label className="project-search"><Search size={16}/><input type="search" value={projectQuery} onChange={e => setProjectQuery(e.target.value)} placeholder="Search projects, technologies…" aria-label="Search projects"/></label>
@@ -875,7 +924,7 @@ function App() {
       <header className={"os-menubar site-header " + (mobileMenu ? "menu-open" : "")}>
         <button className="os-brand" onClick={() => openApp('home')}><span className="brand-symbol">A<span>.</span></span><b>ABHINAV<span>.DEV</span></b></button>
         <nav className="site-nav" aria-label="Main navigation">
-          { [['home','Home'],['profile','About'],['projects','Projects'],['dsa','DSA Lab'],['network','Network'],['contact','Contact']].map(([id,label]) => <button key={id} className={activeApp === id ? 'nav-active' : ''} onClick={() => openApp(id)}>{label}</button>) }
+          { [['home','Home'],['profile','About'],['projects','Projects'],['resume','Resume'],['dsa','DSA Lab'],['network','Network'],['contact','Contact']].map(([id,label]) => <button key={id} className={activeApp === id ? 'nav-active' : ''} onClick={() => openApp(id)}>{label}</button>) }
         </nav>
         <div className="system-tray"><span className="tray-status"><i/> AVAILABLE</span><button className="mobile-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Open navigation">{mobileMenu ? <X size={17}/> : <Menu size={17}/>}</button></div>
       </header>
@@ -888,6 +937,7 @@ function App() {
               {activeApp === 'home' && renderHome()}
               {activeApp === 'profile' && renderProfile()}
               {activeApp === 'projects' && renderProjects()}
+              {activeApp === 'resume' && renderResume()}
               {activeApp === 'playground' && renderPlayground()}
               {activeApp === 'skills' && renderSkills()}
               {activeApp === 'achievements' && renderAchievements()}

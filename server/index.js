@@ -33,9 +33,10 @@ async function refreshGithubData() {
   if (refreshPromise) return refreshPromise;
 
   refreshPromise = (async () => {
-    const [profile, repos] = await Promise.all([
+    const [profile, repos, events] = await Promise.all([
       github('/users/' + encodeURIComponent(GITHUB_USER)),
-      github('/users/' + encodeURIComponent(GITHUB_USER) + '/repos?sort=updated&per_page=100&type=owner')
+      github('/users/' + encodeURIComponent(GITHUB_USER) + '/repos?sort=updated&per_page=100&type=owner'),
+      github('/users/' + encodeURIComponent(GITHUB_USER) + '/events/public?per_page=12').catch(() => [])
     ]);
 
     // Forks, this portfolio itself and empty placeholders are not presented as projects.
@@ -82,6 +83,29 @@ async function refreshGithubData() {
       if (repo.language) languages[repo.language] = (languages[repo.language] || 0) + 1;
     });
 
+    const recentActivity = (Array.isArray(events) ? events : []).slice(0, 12).map(event => {
+      const commits = Array.isArray(event.payload?.commits) ? event.payload.commits : [];
+      const labels = {
+        PushEvent: 'Pushed ' + commits.length + ' commit(s)',
+        PullRequestEvent: 'Pull request activity: ' + (event.payload?.action || 'updated'),
+        IssuesEvent: 'Issue ' + (event.payload?.action || 'activity'),
+        CreateEvent: 'Created ' + (event.payload?.ref_type || 'repository item'),
+        WatchEvent: 'Starred a repository',
+        ForkEvent: 'Forked a repository',
+        ReleaseEvent: 'Published a release',
+        IssueCommentEvent: 'Commented on an issue',
+        PullRequestReviewEvent: 'Reviewed a pull request'
+      };
+      return {
+        id: event.id,
+        type: event.type,
+        repo: event.repo?.name || GITHUB_USER,
+        createdAt: event.created_at,
+        summary: labels[event.type] || String(event.type || 'Public activity').replace(/Event$/, ''),
+        commitMessages: commits.slice(0, 3).map(commit => String(commit.message || '').slice(0, 140))
+      };
+    });
+
     const data = {
       profile: {
         login: profile.login,
@@ -95,6 +119,8 @@ async function refreshGithubData() {
       repos: projects.slice(0, 50),
       featured: featuredProjects,
       languages,
+      recentActivity,
+      activityUpdatedAt: new Date().toISOString(),
       stats: {
         repositories: projects.length,
         stars: projects.reduce((sum, repo) => sum + repo.stargazers_count, 0),
