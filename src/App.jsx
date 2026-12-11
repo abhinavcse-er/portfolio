@@ -64,7 +64,7 @@ const PROJECT_DETAILS = {
     description: 'An explainable URL-analysis project that scores suspicious URL structure without visiting the submitted website.',
     details: 'The live scanning path uses transparent URL heuristics. The experimental ML v4 candidate is intentionally not enabled: the repository documents a failed independent external-validation release gate. That limitation is stated rather than presenting the model as production-ready.',
     stack: ['Python', 'FastAPI', 'URL features', 'Model evaluation', 'HTML/CSS/JS'],
-    live: 'https://abhinavcse-er.github.io/Url-based-phishing-detection-system/',
+    live: 'https://detectphishing.netlify.app/',
     liveLabel: 'Open PhishGuard',
     note: 'Live website · experimental ML inference gated'
   },
