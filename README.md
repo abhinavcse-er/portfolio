@@ -88,3 +88,10 @@ The live preview links above are derived from repository canonical metadata or s
 The interface uses a restrained Apple-inspired visual system: warm off-white surfaces, crisp typography, translucent navigation, quiet shadows, generous spacing and subtle motion. Existing portfolio routes and interactive labs are retained.
 
 The home page highlights selected work, including BharatLM. BharatLM is described as an experimental language-model project, not a production-ready general assistant.
+
+
+## Recruiter view
+
+- **Project demo gallery:** click-to-load embeds for deployed projects, with direct live-app and source links. External providers may block iframe embedding; the direct link remains available.
+- **GitHub activity:** the Express API fetches recent public events from GitHub's `/users/:username/events/public` endpoint and caches them with the existing GitHub profile/repository response. The activity feed is public-event data, not a contribution-count estimate.
+- **Resume:** open the Resume app and choose **Print / Save as PDF**. The print stylesheet formats the resume document for A4 output. Education level and project claims are limited to confirmed information; add institution names, dates and verified grades when available.
