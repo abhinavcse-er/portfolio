@@ -2035,3 +2035,108 @@ html{scroll-behavior:smooth;background:#f5f5f7}body{margin:0;color:#1d1d1f;backg
   .resume-project{break-inside:avoid}
   .resume-toolbar,.resume-hint,.os-menubar,.window-chrome,.window-statusbar,.os-taskbar{display:none!important}
 }
+
+
+/* Dark contrast repair — overrides the earlier light-theme refresh without changing layout. */
+:root{
+  color-scheme:dark!important;
+  color:#e8eef8!important;
+  background:#080d18!important;
+  --bg:#080d18!important;
+  --panel:#101a2b!important;
+  --panel-2:#142238!important;
+  --line:rgba(170,195,230,.16)!important;
+  --muted:#a6b4c8!important;
+  --text:#e8eef8!important;
+  --violet:#b7a1ff!important;
+  --cyan:#70dfe4!important;
+  --green:#72dfb3!important;
+}
+html,body{background:#080d18!important;color:#e8eef8!important}
+.os-shell{
+  color:#e8eef8!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(103,77,190,.20),transparent 38%),
+    radial-gradient(ellipse at 88% 22%,rgba(27,153,166,.12),transparent 34%),
+    linear-gradient(145deg,#080d18 0%,#0a1120 55%,#0b1423 100%)!important;
+}
+.os-shell::before{opacity:.20!important;background-image:linear-gradient(rgba(155,180,225,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(155,180,225,.055) 1px,transparent 1px)!important;background-size:48px 48px!important}
+.os-menubar.site-header{background:rgba(8,13,24,.86)!important;border-bottom:1px solid rgba(170,195,230,.14)!important}
+.os-brand,.os-brand b,.site-nav button,.system-tray{color:#dce7f6!important}
+.site-nav button{background:transparent!important}
+.site-nav button.nav-active{color:#79e2e5!important}
+.site-nav button:hover{color:#fff!important}
+.site-nav{background:transparent!important}
+.os-desktop,.window-shell,.window-content{color:#e8eef8!important}
+.window-chrome,.window-statusbar{background:#0e1828!important;color:#a8b8ce!important;border-color:rgba(170,195,230,.14)!important}
+.os-taskbar{color:#a8b8ce!important;border-color:rgba(170,195,230,.14)!important}
+.landing-page,.app-content{color:#e8eef8!important}
+.landing-hero h2,.app-hero h2,.landing-section h3,.live-apps-heading h3,.profile-story h3,.panel-card h3,.repo-card h3,.live-app-card h4,.contact-card b,.hub-card b,.next-step-card h3,.dsa-panel h3,.network-panel h3,.lab-card h3{color:#f2f6ff!important}
+.landing-description,.app-hero p,.landing-section p,.panel-card p,.repo-card p,.live-app-card p,.contact-card small,.hub-card small,.next-step-card p,.dsa-panel p,.network-panel p,.lab-card p{color:#b0bdd0!important}
+.landing-overline,.eyebrow,.micro-label,.card-kicker{color:#9db0c9!important}
+.landing-hero h2 span,.app-hero h2 em{color:#70dfe4!important}
+.landing-visual,.hero-3d-scene{background:transparent!important}
+.panel-card,.repo-card,.live-app-card,.contact-card,.hub-card,.terminal-window,.quiz-card,.next-step-card,.projects-summary,.skill-card,.achievement-list article,.network-step-card,.dsa-panel,.network-panel,.lab-card,.protocol-card,
+.demo-gallery-section,.github-activity-section{
+  background:linear-gradient(145deg,rgba(18,29,47,.97),rgba(12,21,36,.98))!important;
+  color:#e8eef8!important;
+  border:1px solid rgba(170,195,230,.15)!important;
+  box-shadow:0 16px 44px rgba(0,0,0,.20)!important;
+}
+.panel-card h3,.repo-card h3,.live-app-card h4,.contact-card b,.hub-card b,.next-step-card h3,.demo-gallery-copy>b,.activity-item b{color:#f2f6ff!important}
+.panel-card p,.repo-card p,.live-app-card p,.contact-card small,.hub-card small,.next-step-card p,.demo-gallery-copy p,.activity-item span,.activity-item small{color:#b0bdd0!important}
+.fact-row{border-color:rgba(170,195,230,.13)!important}
+.fact-row span,.soft-note,.project-results-head,.project-disclosure,.repo-meta,.repo-footer,.project-no-live,.activity-empty,.activity-verification{color:#9eacc2!important}
+.fact-row b,.projects-summary strong{color:#eaf2ff!important}
+.skill-cloud span,.project-stack span,.live-app-stack span,.story-tags span{
+  color:#c9d9f1!important;background:rgba(93,133,190,.13)!important;border:1px solid rgba(126,170,220,.18)!important
+}
+.milestone-row>div{border-color:rgba(170,195,230,.15)!important}
+.milestone-number,.project-source-link,.project-live-link,.live-app-launch,.resume-document section h2{color:#70dfe4!important}
+.next-step-card{background:linear-gradient(110deg,#13243a,#101b2c)!important}
+.projects-summary{background:#101a2b!important}
+.project-search,.project-sort select,.project-filter-row button,.project-search input{
+  color:#e8eef8!important;background:#111e31!important;border:1px solid rgba(170,195,230,.20)!important
+}
+.project-search input::placeholder{color:#8fa0b8!important}
+.project-filter-row button.filter-active{color:#07111d!important;background:#70dfe4!important;border-color:#70dfe4!important}
+.contact-card-icon,.hub-icon{color:#70dfe4!important;background:rgba(112,223,228,.12)!important}
+.availability-card{background:rgba(37,157,111,.12)!important;color:#e8fff4!important;border:1px solid rgba(87,214,159,.25)!important}
+.availability-card small{color:#b4d8c8!important}
+.terminal-title{color:#b8c5d8!important;background:#111e31!important;border-color:rgba(170,195,230,.16)!important}
+.terminal-body{background:#080f1b!important;color:#dce8f8!important}
+.terminal-command,.terminal-input-row{color:#70dfe4!important}
+.terminal-input-row,.command-shortcuts button{background:#111e31!important;border-color:rgba(170,195,230,.18)!important}
+.terminal-input-row input{color:#f2f6ff!important;background:transparent!important}
+.demo-gallery-card{background:#111e31!important;border:1px solid rgba(170,195,230,.16)!important}
+.demo-preview{background:linear-gradient(135deg,#172942,#101a2b)!important}
+.demo-preview-placeholder{color:#f2f6ff!important}
+.demo-preview-placeholder small{color:#a6b4c8!important}
+.demo-preview-placeholder button,.command-shortcuts button{color:#70dfe4!important;background:#14243a!important;border-color:rgba(112,223,228,.25)!important}
+.activity-item{border-color:rgba(170,195,230,.13)!important}
+.resume-document{
+  background:#101a2b!important;color:#e8eef8!important;border:1px solid rgba(170,195,230,.18)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24)!important
+}
+.resume-header{border-color:#cbd8e8!important}
+.resume-header h1,.resume-entry b,.resume-project b{color:#f2f6ff!important}
+.resume-role,.resume-document section p{color:#c0ccdc!important}
+.resume-contact a,.resume-project a{color:#70dfe4!important}
+.resume-document section h2{border-color:rgba(170,195,230,.2)!important}
+.resume-entry span,.resume-project small,.resume-footer,.resume-hint{color:#a8b7cb!important}
+.resume-project{border-color:rgba(170,195,230,.14)!important}
+.resume-footer{border-color:rgba(170,195,230,.18)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(112,223,228,.65)!important}
+::selection{color:#07111d!important;background:#70dfe4!important}
+@media(max-width:760px){
+  .site-nav{background:rgba(12,20,34,.98)!important;border:1px solid rgba(170,195,230,.18)!important;box-shadow:0 16px 42px rgba(0,0,0,.35)!important}
+  .site-nav button{color:#c6d4e7!important}
+  .site-nav button.nav-active{color:#70dfe4!important}
+}
+@media print{
+  body{background:#fff!important;color:#111827!important}
+  .resume-document{background:#fff!important;color:#111827!important;box-shadow:none!important;border:0!important}
+  .resume-header h1,.resume-entry b,.resume-project b{color:#111827!important}
+  .resume-role,.resume-document section p,.resume-entry span,.resume-project small,.resume-footer{color:#374151!important}
+  .resume-contact a,.resume-project a,.resume-document section h2{color:#075ca8!important}
+}
