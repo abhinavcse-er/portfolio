@@ -406,6 +406,15 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!mobileMenu) return undefined;
+    const closeOnEscape = event => {
+      if (event.key === 'Escape') setMobileMenu(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileMenu]);
+
+  useEffect(() => {
     let active = true;
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 8000);
@@ -923,10 +932,10 @@ function App() {
     <div className="os-shell">
       <header className={"os-menubar site-header " + (mobileMenu ? "menu-open" : "")}>
         <button className="os-brand" onClick={() => openApp('home')}><span className="brand-symbol">A<span>.</span></span><b>ABHINAV<span>.DEV</span></b></button>
-        <nav className="site-nav" aria-label="Main navigation">
-          { [['home','Home'],['profile','About'],['projects','Projects'],['resume','Resume'],['dsa','DSA Lab'],['network','Network'],['contact','Contact']].map(([id,label]) => <button key={id} className={activeApp === id ? 'nav-active' : ''} onClick={() => openApp(id)}>{label}</button>) }
+        <nav id="mobile-site-navigation" className="site-nav" aria-label="Main navigation">
+          { [['home','Home'],['profile','About'],['projects','Projects'],['resume','Resume'],['dsa','DSA Lab'],['network','Network'],['contact','Contact']].map(([id,label]) => <button key={id} type="button" className={activeApp === id ? 'nav-active' : ''} aria-current={activeApp === id ? 'page' : undefined} onClick={() => openApp(id)}>{label}</button>) }
         </nav>
-        <div className="system-tray"><span className="tray-status"><i/> AVAILABLE</span><button className="mobile-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Open navigation">{mobileMenu ? <X size={17}/> : <Menu size={17}/>}</button></div>
+        <div className="system-tray"><span className="tray-status"><i/> AVAILABLE</span><button className="mobile-toggle" type="button" onClick={() => setMobileMenu(!mobileMenu)} aria-controls="mobile-site-navigation" aria-expanded={mobileMenu} aria-label={mobileMenu ? 'Close navigation' : 'Open navigation'}>{mobileMenu ? <X size={17}/> : <Menu size={17}/>}</button></div>
       </header>
 
       <main className="os-desktop">

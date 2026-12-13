@@ -2398,3 +2398,40 @@ a, button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .landing-featured-card,.landing-nav-card,.primary-action { transition: none !important; }
 }
+
+
+/* Final mobile and accessibility polish after the dark theme pass. */
+@media (max-width: 760px) {
+  .os-menubar.site-header .site-nav {
+    background: #0d1829 !important;
+    border: 1px solid rgba(160,185,220,.2) !important;
+    box-shadow: 0 20px 55px rgba(0,0,0,.45) !important;
+  }
+  .os-menubar.site-header .site-nav button {
+    color: #d5e0f0 !important;
+    border-radius: 9px;
+  }
+  .os-menubar.site-header .site-nav button.nav-active {
+    color: #08131e !important;
+    background: #78e1e4 !important;
+  }
+  .mobile-toggle {
+    min-width: 40px;
+    min-height: 40px;
+    display: grid;
+    place-items: center;
+    color: #e8f0fc !important;
+    background: #111e31 !important;
+    border-color: rgba(160,185,220,.22) !important;
+  }
+}
+.os-menubar.site-header .site-nav button:focus-visible,
+.mobile-toggle:focus-visible {
+  outline: 2px solid #78e1e4 !important;
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .system-tray { gap: 10px; }
+  .tray-status { font-size: 8px; }
+  .window-location { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
