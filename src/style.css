@@ -2306,3 +2306,95 @@ body{overflow-x:hidden}
  .resume-document h1,.resume-document b{color:#111827!important}
  .resume-document p,.resume-document span{color:#374151!important}
 }
+
+
+/* Final visual consistency pass: dark surfaces, readable contrast, and visible hero artwork. */
+:root {
+  color-scheme: dark;
+  --surface: #101c2d;
+  --surface-raised: #14243a;
+  --surface-border: rgba(169, 194, 229, .17);
+  --ink: #f1f5ff;
+  --ink-soft: #b5c3d8;
+  --ink-muted: #8fa0b9;
+}
+html, body, #root { background: #080d18 !important; color: var(--ink) !important; }
+body { overflow-x: hidden; }
+.os-shell { color: var(--ink) !important; }
+.os-shell :where(h1,h2,h3,h4,h5,strong,b) { color: var(--ink); }
+.os-shell :where(p,li,label,small) { color: var(--ink-soft); }
+.os-shell :where(button,a) { -webkit-tap-highlight-color: transparent; }
+.os-shell :where(input,textarea,select) {
+  color: #f1f5ff !important;
+  background: #101d30 !important;
+  border: 1px solid var(--surface-border) !important;
+  caret-color: #76e0e4;
+}
+.os-shell :where(input,textarea,select)::placeholder { color: #91a2ba !important; opacity: 1; }
+.os-shell :where(input,textarea,select):focus {
+  border-color: rgba(112,223,228,.65) !important;
+  box-shadow: 0 0 0 3px rgba(112,223,228,.10);
+}
+.os-shell :where(.panel-card,.repo-card,.live-app-card,.contact-card,.hub-card,.terminal-window,.quiz-card,.next-step-card,.projects-summary,.skill-card,.achievement-list article,.network-step-card,.dsa-panel,.network-panel,.lab-card,.protocol-card,.demo-gallery-section,.github-activity-section,.landing-featured-card,.landing-nav-card) {
+  color: var(--ink) !important;
+  background: linear-gradient(145deg,#14243a,#0e192a) !important;
+  border-color: var(--surface-border) !important;
+}
+.os-shell :where(.panel-card p,.repo-card p,.live-app-card p,.contact-card small,.hub-card small,.next-step-card p,.dsa-panel p,.network-panel p,.lab-card p,.landing-featured-card p) {
+  color: var(--ink-soft) !important;
+}
+.os-shell :where(.eyebrow,.card-kicker,.muted-note,.repo-meta,.repo-footer,.project-results-head,.project-disclosure,.activity-empty,.activity-verification,.resume-hint) {
+  color: var(--ink-muted) !important;
+}
+.os-shell :where(.site-nav button,.text-action,.featured-view-all,.mini-icon-link) { color: #d0dced !important; }
+.os-shell :where(.site-nav button:hover,.text-action:hover,.featured-view-all:hover) { color: #7ce3e6 !important; }
+.os-shell :where(.project-filter-row button) { color: #d3deed !important; background: #101d30 !important; }
+.os-shell :where(.project-filter-row button.filter-active) { color: #07111d !important; background: #78e1e4 !important; }
+.os-shell :where(.contact-card b,.hub-card b,.panel-card h3,.repo-card h3,.live-app-card h4) { color: #f4f7ff !important; }
+
+/* Keep the resume as a deliberate print-ready paper sheet, not a dark card. */
+.resume-document {
+  color: #172033 !important;
+  background: #ffffff !important;
+  border: 1px solid #dbe3ee !important;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.24) !important;
+}
+.resume-document :where(h1,h2,h3,h4,b,strong) { color: #172033 !important; }
+.resume-document :where(p,span,li) { color: #3f4d61 !important; }
+.resume-document :where(a) { color: #087e8b !important; }
+.resume-document section h2 { border-color: #dbe3ee !important; }
+.resume-document .resume-footer { color: #66758a !important; border-color: #dbe3ee !important; }
+
+/* The 3D cube/orbits must sit above the visual's background and below its copy. */
+.landing-visual { isolation: isolate; }
+.hero-3d-scene { z-index: 0 !important; pointer-events: none; }
+.landing-visual > :not(.hero-3d-scene) { position: relative; z-index: 1; }
+.hero-cube-wrap { z-index: 2 !important; }
+.hero-float-card { z-index: 2 !important; }
+.landing-visual::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg,transparent 42%,rgba(7,13,24,.5)); }
+.hero-monogram { text-shadow: 0 8px 35px rgba(0,0,0,.35); }
+
+.primary-action, .module-primary {
+  color: #07111d !important;
+  background: linear-gradient(115deg,#78e1e4,#a5baff) !important;
+}
+button:disabled { opacity: .48; cursor: not-allowed; }
+a, button { touch-action: manipulation; }
+:focus-visible { outline: 3px solid rgba(112,223,228,.7) !important; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .landing-hero { grid-template-columns: minmax(0,1fr) !important; }
+  .landing-visual { min-height: 300px; }
+  .landing-visual > strong { font-size: 24px; }
+  .landing-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .landing-metrics > div:nth-child(2) { border-right: 0; }
+  .landing-metrics > div:nth-child(n+3) { border-bottom: 0; }
+  .resume-toolbar { align-items: flex-start; flex-direction: column; }
+  .resume-document { padding: 24px 18px !important; overflow-wrap: anywhere; }
+  .resume-header { gap: 16px; flex-direction: column; }
+  .resume-contact { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-featured-card,.landing-nav-card,.primary-action { transition: none !important; }
+}
